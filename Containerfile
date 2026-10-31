@@ -16,13 +16,17 @@ RUN gem update \
     && gem install jekyll bundler \
     && gem cleanup
 
+# avoids "dubious ownership" git errors when /project is a bind-mounted volume
+RUN git config --global --add safe.directory /project
+
 RUN mkdir /project
 WORKDIR /project
 
 EXPOSE 4000
 
-# docker build -t jekyll-dev .
-# docker run -it -v %cd%:/project -p 4000:4000 jekyll-dev
+# podman build -t jekyll-dev .
+# podman run -it --name jekyll-dev-server -v ${PWD}:/project -p 4000:4000 jekyll-dev sh
+# podman run -it --network=host --name jekyll-dev-server -v ${PWD}:/project jekyll-dev sh
 
 # bundle install
 # bundle exec jekyll serve --force_polling --port=4000 --host=0.0.0.0
