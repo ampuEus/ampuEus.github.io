@@ -6,7 +6,7 @@ description: Learn how to mount, unmount, and format external drives in Linux sa
 date: 2025-11-09 10:17:00 +0200
 # last_modified_at: 2025-11-09 10:17:00 +0200
 categories: [Programming, Filesystem]
-tags: [how to]  # TAG names should always be lowercase
+tags: [how to, linux]  # TAG names should always be lowercase
 toc: true  # (Table of Contents) The default value is on _config.yml
 pin: false
 math: false
